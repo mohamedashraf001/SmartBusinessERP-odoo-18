@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_company,access_company,model_core_company,,1,1,1,1
+access_project,access_project,model_core_project,,1,1,1,1
+access_task,access_task,model_core_task,,1,1,1,1
+access_create_project_wizard,create.project.wizard,model_create_project_wizard,base.group_user,1,1,1,1
+access_project_budget,project.budget,model_core_project_budget,,1,1,1,1
+access_service_request,access.service.request,model_core_service_request,,1,1,1,1

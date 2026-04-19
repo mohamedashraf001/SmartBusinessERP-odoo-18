@@ -1,0 +1,31 @@
+<t t-name="core_base.BudgetDashboard">
+
+    <div style="padding:20px">
+
+        <h1>📊 Budget Dashboard</h1>
+
+        <div style="display:flex; gap:20px; flex-wrap:wrap">
+
+            <t t-foreach="state.budgets" t-as="b" t-key="b.name">
+
+                <div style="border:1px solid #ddd; padding:15px; width:250px; border-radius:10px">
+
+                    <h3><t t-esc="b.name"/></h3>
+
+                    <p>Budget: <t t-esc="b.budget"/></p>
+                    <p>Cost: <t t-esc="b.cost"/></p>
+                    <p>Profit: <t t-esc="b.profit"/></p>
+
+                    <div style="background:#eee; height:10px;">
+                        <div t-att-style="'width:' + b.performance + '%; background:green; height:10px;'"/>
+                    </div>
+
+                </div>
+
+            </t>
+
+        </div>
+
+    </div>
+
+</t>

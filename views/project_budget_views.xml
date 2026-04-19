@@ -1,0 +1,57 @@
+<odoo>
+
+    <record id="view_budget_form" model="ir.ui.view">
+        <field name="name">budget.form</field>
+        <field name="model">core.project.budget</field>
+        <field name="arch" type="xml">
+
+            <form string="Project Budget">
+
+                <sheet>
+
+                    <group>
+                        <field name="name"/>
+                        <field name="project_id"/>
+                    </group>
+
+                    <group>
+                        <field name="planned_budget"/>
+                        <field name="actual_cost" readonly="1"/>
+                        <field name="profit" readonly="1"/>
+                        <field name="performance" widget="progressbar"/>
+                    </group>
+
+                </sheet>
+
+                <chatter/>
+
+            </form>
+
+        </field>
+    </record>
+
+    <record id="view_budget_tree" model="ir.ui.view">
+        <field name="model">core.project.budget</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="planned_budget"/>
+                <field name="actual_cost"/>
+                <field name="profit"/>
+                <field name="performance"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_budget" model="ir.actions.act_window">
+        <field name="name">Budgets</field>
+        <field name="res_model">core.project.budget</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_budget"
+              name="Budgets"
+              parent="menu_core_root"
+              action="action_budget"/>
+
+</odoo>

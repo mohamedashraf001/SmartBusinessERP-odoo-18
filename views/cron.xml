@@ -1,0 +1,16 @@
+<odoo>
+
+    <record id="ir_cron_auto_archive_tasks" model="ir.cron">
+        <field name="name">Auto Archive Done Tasks</field>
+
+        <field name="model_id" ref="model_core_task"/>
+        <field name="state">code</field>
+        <field name="code">model.auto_archive_done_tasks()</field>
+
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+
+        <field name="active">True</field>
+    </record>
+
+</odoo>

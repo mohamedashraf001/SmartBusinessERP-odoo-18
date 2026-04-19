@@ -1,0 +1,79 @@
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_company_tree" model="ir.ui.view">
+        <field name="name">core.company.list</field>
+        <field name="model">core.company</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active" decoration-info="active">
+                <field name="name"/>
+                <field name="owner" />
+                <field name="email" widget="email"/>
+                <field name="project_count" sum="Total Projects" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+                <field name="name_upper" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_company_form" model="ir.ui.view">
+    <field name="name">core.company.form</field>
+    <field name="model">core.company</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <div class="oe_button_box" name="button_box">
+                    <button type="object" name="action_view_projects" class="oe_stat_button" icon="fa-folder">
+                        <field name="project_count" widget="statinfo" string="Projects"/>
+                    </button>
+                    <button type="object" name="action_view_tasks" class="oe_stat_button" icon="fa-tasks">
+                        <field name="task_count" widget="statinfo" string="Tasks"/>
+                    </button>
+                    <button type="object" name="action_view_done_tasks" class="oe_stat_button" icon="fa-check-square-o">
+                        <field name="done_task_count" widget="statinfo" string="Done Tasks"/>
+                    </button>
+                </div>
+
+                <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" placeholder="e.g. Acme Corp"/>
+                    </h1>
+                </div>
+
+                <group>
+                    <group name="contact_info" string="Contact Information">
+                        <field name="owner" />
+                        <field name="email" widget="email" placeholder="contact@company.com"/>
+                    </group>
+                    <group name="internal_info" string="System Details">
+                        <field name="active" widget="boolean_toggle"/>
+                        <field name="name_upper" groups="base.group_no_one"/>
+                    </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+    <!-- Action -->
+    <record id="action_company" model="ir.actions.act_window">
+        <field name="name">Companies</field>
+        <field name="res_model">core.company</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_core_root" name="Core System"/>
+    <menuitem id="menu_company"
+              name="Companies"
+              parent="menu_core_root"
+              action="action_company"/>
+
+    <menuitem id="menu_hr" name="HR" parent="menu_core_root"/>
+    <menuitem id="menu_crm" name="CRM" parent="menu_core_root"/>
+    <menuitem id="menu_finance" name="Finance" parent="menu_core_root"/>
+
+</odoo>

@@ -1,0 +1,87 @@
+<odoo>
+
+    <!-- Tree -->
+    <record id="view_project_tree" model="ir.ui.view">
+        <field name="name">core.project.tree</field>
+        <field name="model">core.project</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_project_form" model="ir.ui.view">
+        <field name="name">core.project.form</field>
+        <field name="model">core.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_start" type="object" string="Start"
+                            invisible="state != 'approved'"/>
+
+                    <button name="action_done" type="object" string="Done"
+                            invisible="state != 'in_progress'"/>
+
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft','approved')"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="company_id"/>
+                        <field name="description"/>
+                        <field name="task_count"/>
+                        <field name="task_ids"/>
+                    </group>
+                </sheet>
+
+            <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban -->
+    <record id="view_project_kanban" model="ir.ui.view">
+        <field name="name">core.project.kanban</field>
+        <field name="model">core.project</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div>
+                            <strong><field name="name"/></strong>
+                            <div><field name="state"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_project" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">core.project</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_project"
+              name="Projects"
+              parent="menu_core_root"
+              action="action_project"/>
+
+</odoo>
