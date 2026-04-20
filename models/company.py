@@ -10,7 +10,7 @@ class Company(models.Model):
     email = fields.Char()
     active = fields.Boolean(default=True)
 
-    # 🧠 computed field
+
     name_upper = fields.Char(compute="_compute_name_upper", store=True)
 
     project_ids = fields.One2many('core.project', 'company_id')

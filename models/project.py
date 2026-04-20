@@ -27,7 +27,7 @@ class Project(models.Model):
         ('cancelled', 'Cancelled')
     ], default='draft',tracking=True)
     task_ids = fields.One2many('core.task', 'project_id')
-    # 🧠 computed
+
     task_count = fields.Integer(compute="_compute_task_count")
 
     employee_ids = fields.Many2many('core.employee')
@@ -37,7 +37,7 @@ class Project(models.Model):
         for rec in self:
             rec.task_count = len(rec.task_ids)
 
-    # 🔄 actions (workflow)
+
     def action_approve(self):
         self.state = 'approved'
 
